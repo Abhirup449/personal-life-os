@@ -1,0 +1,24 @@
+{
+  "name": "GoodNotes 6",
+  "short_name": "GoodNotes",
+  "description": "GoodNotes 6 Note-Taking with Table, Mind Maps, Whiteboard & S-Pen support",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#18181b",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

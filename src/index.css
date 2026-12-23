@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tactile Product Showcase — Dark Precision Polarity (Default) */
+  :root,
+  html.dark {
+    color-scheme: dark;
+
+    --bg-primary: #09090B;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181D;
+    --bg-hover: #1E1E24;
+    --bg-glass: rgba(17, 17, 20, 0.84);
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.13);
+    --border-specular: rgba(255, 255, 255, 0.14);
+
+    --text-primary: #FAFAFA;
+    --text-body: #E4E4E7;
+    --text-muted: #A1A1AA;
+    --text-faint: #6B6B76;
+
+    --accent-primary: #38BDF8;
+    --accent-contrast: #09090B;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-border: rgba(56, 189, 248, 0.36);
+
+    --status-positive: #34D399;
+    --status-warning: #FBBF24;
+    --status-negative: #FB7185;
+
+    --spotlight-color: rgba(56, 189, 248, 0.11);
+    --surface-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+    --grid-dot-color: rgba(255, 255, 255, 0.055);
+
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-spring-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Swiss Studio Minimal — Light Archival Polarity (When Theme = Light) */
+  html:not(.dark) {
+    color-scheme: light;
+
+    --bg-primary: #F5F3EE;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #ECE8DF;
+    --bg-hover: #E5E0D5;
+    --bg-glass: rgba(245, 243, 238, 0.88);
+
+    --border-hairline: rgba(20, 20, 19, 0.11);
+    --border-strong: rgba(20, 20, 19, 0.18);
+    --border-specular: rgba(255, 255, 255, 0.85);
+
+    --text-primary: #141413;
+    --text-body: #27272A;
+    --text-muted: #5E5D59;
+    --text-faint: #8C8A83;
+
+    --accent-primary: #0369A1;
+    --accent-contrast: #FFFFFF;
+    --accent-soft: rgba(3, 105, 161, 0.10);
+    --accent-border: rgba(3, 105, 161, 0.30);
+
+    --status-positive: #047857;
+    --status-warning: #B45309;
+    --status-negative: #BE123C;
+
+    --spotlight-color: rgba(3, 105, 161, 0.075);
+    --surface-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88));
+    --grid-dot-color: rgba(20, 20, 19, 0.06);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Precision Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+  }
+
+  button {
+    transition-property: transform, background-color, border-color, box-shadow, opacity, color;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-expo);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+}
+
+@layer utilities {
+  /* 1px Top-Lit Specular Glass & Pointer Spotlight Surface */
+  .tactile-card {
+    position: relative;
+    min-width: 0;
+    background: var(--surface-gradient), var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 var(--border-specular), 0 12px 30px -14px rgba(0, 0, 0, 0.45);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: border-color 180ms var(--ease-expo), box-shadow 200ms var(--ease-expo), transform 180ms var(--ease-expo);
+  }
+
+  .tactile-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tactile-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms ease;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-color),
+        transparent 68%
+      );
+      z-index: 0;
+    }
+
+    .tactile-card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .tactile-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Architectural Dot Matrix Background Accent */
+  .precision-grid-bg {
+    background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Legacy & Semantic Surface Helpers */
+  .bento-surface {
+    position: relative;
+    background: var(--surface-gradient), var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 var(--border-specular), 0 10px 26px -14px rgba(0, 0, 0, 0.4);
+    transition: border-color 180ms var(--ease-expo), box-shadow 200ms var(--ease-expo), background-color 180ms ease;
+  }
+  .bento-surface:hover {
+    border-color: var(--border-strong);
+  }
+
+  .card-glow {
+    border-color: var(--accent-border);
+    box-shadow: inset 0 1px 0 var(--border-specular), 0 0 28px -8px var(--accent-soft);
+  }
+
+  .card-subtle {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+  }
+
+  .card-interactive {
+    transition: transform 160ms var(--ease-expo), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .card-interactive:hover {
+    border-color: var(--accent-border);
+    background-color: var(--bg-subtle);
+  }
+
+  .card-hero-mint,
+  .card-hero-accent {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, color-mix(in srgb, var(--accent-primary) 82%, #000) 100%);
+    color: var(--accent-contrast);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 34px -10px var(--accent-soft);
+  }
+
+  .tabular-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Kinetic Stagger Entrance */
+  @keyframes kineticEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes kineticRise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .animate-kinetic-in {
+    animation: kineticEnter 480ms var(--ease-expo) backwards;
+  }
+}
+
+/* Native Progressive CSS Scroll-Driven Reveals */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: kineticRise linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 24%;
+    }
+  }
+}
+
+/* Native View Transitions API */
+::view-transition-old(root) {
+  animation: 180ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-out;
+}
+::view-transition-new(root) {
+  animation: 260ms cubic-bezier(0.16, 1, 0.3, 1) both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Non-negotiable Reduced Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

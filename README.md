@@ -16,3 +16,7 @@ npm run build
 ```
 
 The app is built with React, TypeScript, Vite, and Tailwind CSS.
+
+## Bundled agent skills
+
+The repository includes the project’s `.agents/skills` and `.claude/skills` libraries. Skill-specific license files are preserved with their bundles.
